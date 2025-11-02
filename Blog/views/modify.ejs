@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body >
+    <section class="container">
+     <div>
+        <h1><%=heading%></h1>
+        <%if(locals.post)
+        {%>
+            <form method="post" action="/edit/<%=post.id%>">
+                <input type="text" name="title" value="<%=post.title%>"><br>
+                <textarea name="content" id=""><%=post.content%></textarea><br>
+                <input type="text" name="author" value="<%=post.author%>"><br>
+                <button type="submit">Update Post</button>
+            </form>
+        <%}
+        else
+        {%>
+            <form method="post" action="/newpost">
+                <li><input type="text" placeholder="title" name="title"></li><br>
+                <li><textarea id="" placeholder="content" name="content"></textarea></li><br>
+                <li><input type="text" placeholder="author" name="author"></li><br>
+                <button type="submit">Create Post</button>
+            </form>
+        <%}%>
+     </div>
+     </section>
+</body>
+</html>
